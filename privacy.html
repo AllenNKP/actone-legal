@@ -26,7 +26,6 @@
       --shadow-hard: 5px 5px 0 #111116;
       --shadow-sm: 3px 3px 0 #111116;
     }
-
     @media (prefers-color-scheme: dark) {
       :root {
         --canvas: #0B0B0F;
@@ -45,12 +44,10 @@
         --shadow-sm: 3px 3px 0 #FFB800;
       }
     }
-
     *, *::before, *::after { box-sizing: border-box; }
-
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "PingFang HK", "PingFang TC", "Hiragino Sans GB", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "PingFang HK", "PingFang TC", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans GB", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
       background-color: var(--canvas);
       background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px);
       background-size: 14px 14px;
@@ -58,13 +55,11 @@
       line-height: 1.72;
       -webkit-font-smoothing: antialiased;
     }
-
     .wrap {
       max-width: 900px;
       margin: 0 auto;
       padding: 24px 16px 72px;
     }
-
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -77,13 +72,11 @@
       padding: 16px 20px;
       margin-bottom: 22px;
     }
-
     .brand {
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
-
     .brand-tag {
       display: inline-block;
       align-self: flex-start;
@@ -97,26 +90,22 @@
       text-transform: uppercase;
       transform: skewX(-11deg);
     }
-
     .brand-tag span {
       display: inline-block;
       transform: skewX(11deg);
     }
-
     .brand-title {
       font-size: 20px;
       font-weight: 900;
       letter-spacing: -0.01em;
       margin-top: 4px;
     }
-
     .nav-group {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
-
     .nav-link {
       text-decoration: none;
       color: var(--ink);
@@ -127,18 +116,15 @@
       font-weight: 800;
       transition: transform 0.1s ease;
     }
-
     .nav-link:hover {
       transform: translate(-1px, -1px);
       box-shadow: var(--shadow-sm);
     }
-
     .nav-link[aria-current="page"] {
       background: var(--crimson);
       color: var(--crimson-ink);
       box-shadow: var(--shadow-sm);
     }
-
     .lang-bar {
       display: flex;
       flex-wrap: wrap;
@@ -151,13 +137,11 @@
       border: 2px solid var(--ink);
       box-shadow: var(--shadow-sm);
     }
-
     .lang-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-
     .lang-btn {
       appearance: none;
       cursor: pointer;
@@ -170,28 +154,23 @@
       border: 2px solid var(--ink);
       padding: 7px 14px;
     }
-
     .lang-btn.is-active,
     .lang-btn[aria-selected="true"] {
       background: var(--accent);
       color: var(--accent-ink);
       box-shadow: var(--shadow-sm);
     }
-
     .meta-pill {
       font-size: 12px;
       font-weight: 700;
       color: var(--muted);
     }
-
     .js-enabled .lang-panel[hidden] {
       display: none;
     }
-
     .lang-panel {
       margin-bottom: 36px;
     }
-
     .hero-card {
       background: var(--surface);
       border: 2px solid var(--ink);
@@ -199,40 +178,34 @@
       padding: 24px 24px 20px;
       margin-bottom: 20px;
     }
-
     .hero-card h1 {
       margin: 10px 0 8px;
       font-size: clamp(24px, 4vw, 34px);
       line-height: 1.2;
       font-weight: 900;
     }
-
     .hero-sub {
       margin: 0 0 14px;
       color: var(--muted);
       font-size: 15px;
     }
-
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
       margin-top: 16px;
     }
-
     .summary-box {
       background: var(--surface-alt);
       border: 2px solid var(--ink);
       padding: 12px 14px;
       font-size: 13px;
     }
-
     .summary-box strong {
       display: block;
       font-size: 14px;
       margin-bottom: 4px;
     }
-
     .panel {
       background: var(--surface);
       border: 2px solid var(--ink);
@@ -240,7 +213,6 @@
       padding: 22px 24px;
       margin-bottom: 18px;
     }
-
     .sec-head {
       display: flex;
       flex-wrap: wrap;
@@ -250,7 +222,6 @@
       padding-bottom: 10px;
       border-bottom: 2px solid var(--rule);
     }
-
     .skew-tag {
       display: inline-block;
       background: var(--accent);
@@ -263,44 +234,36 @@
       transform: skewX(-11deg);
       flex-shrink: 0;
     }
-
     .skew-tag.crimson {
       background: var(--crimson);
       color: var(--crimson-ink);
     }
-
     .skew-tag span {
       display: inline-block;
       transform: skewX(11deg);
     }
-
     .panel h2 {
       margin: 0;
       font-size: 19px;
       line-height: 1.3;
       font-weight: 900;
     }
-
     .panel p {
       margin: 0 0 12px;
       font-size: 15px;
     }
-
     .panel p:last-child,
     .panel ul:last-child {
       margin-bottom: 0;
     }
-
     .panel ul {
       margin: 0 0 12px;
       padding-left: 20px;
     }
-
     .panel li {
       margin-bottom: 6px;
       font-size: 15px;
     }
-
     .callout {
       background: var(--surface-alt);
       border: 2px solid var(--ink);
@@ -310,36 +273,30 @@
       font-size: 14px;
       font-weight: 600;
     }
-
     .table-wrap {
       overflow-x: auto;
       margin: 12px 0;
     }
-
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 14px;
       background: var(--surface);
     }
-
     th, td {
       border: 2px solid var(--ink);
       padding: 9px 11px;
       text-align: left;
       vertical-align: top;
     }
-
     th {
       background: var(--surface-alt);
       font-weight: 900;
     }
-
     a {
       color: var(--link);
       font-weight: 700;
     }
-
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 13px;
@@ -347,7 +304,6 @@
       border: 1px solid var(--rule);
       padding: 1px 5px;
     }
-
     footer {
       margin-top: 28px;
       padding: 18px 20px;
@@ -361,7 +317,6 @@
       justify-content: space-between;
       gap: 10px;
     }
-
     @media (max-width: 600px) {
       .topbar, .hero-card, .panel { padding: 16px; }
     }
@@ -382,16 +337,16 @@
         <a class="nav-link" data-page="support" href="support.html">帮助支持 / Support</a>
       </nav>
     </header>
-
     <div class="lang-bar" role="region" aria-label="Language Switcher">
       <div class="lang-tabs" role="tablist" aria-label="Select Language">
         <a class="lang-btn is-active" role="tab" href="#lang-zh-Hans" data-lang="zh-Hans" aria-selected="true" aria-controls="lang-zh-Hans">简体中文</a>
         <a class="lang-btn" role="tab" href="#lang-zh-Hant" data-lang="zh-Hant" aria-selected="false" aria-controls="lang-zh-Hant">繁體中文</a>
         <a class="lang-btn" role="tab" href="#lang-en" data-lang="en" aria-selected="false" aria-controls="lang-en">English</a>
+        <a class="lang-btn" role="tab" href="#lang-ja" data-lang="ja" aria-selected="false" aria-controls="lang-ja">日本語</a>
+        <a class="lang-btn" role="tab" href="#lang-ko" data-lang="ko" aria-selected="false" aria-controls="lang-ko">한국어</a>
       </div>
       <div class="meta-pill">Version 1.0 | Effective 2026-12-27 | <a href="https://allennkp.github.io/actone-legal/privacy.html">allennkp.github.io/actone-legal/privacy.html</a></div>
     </div>
-
     <!-- ==================== 简体中文 (zh-Hans) ==================== -->
     <main id="lang-zh-Hans" class="lang-panel" lang="zh-Hans">
       <section class="hero-card">
@@ -405,7 +360,6 @@
           <div class="summary-box"><strong>应用内永久删号</strong>3 步直达永久删除，支持 Apple 授权撤销（TN3194）与 Google 账号注销，级联清空云端与本机记录。</div>
         </div>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag"><span>01 · LOCAL-FIRST</span></span>
@@ -414,7 +368,6 @@
         <p>「主角分镜」默认在你的 Apple 设备本机运行。无需注册或登录即可设定生活主线、记录每日标准完成（<code>+10</code>）、≤2 分钟微行动保底（<code>+5</code>）与坦然休整（<code>0</code>，绝不倒扣历史累计点数）、撰写复盘笔记、解锁 5 幕互动分镜，并使用桌面/锁屏小组件与 Apple Watch 离线打卡快照。</p>
         <p>游客数据仅存储在设备本机（含 App Group 容器以便小组件与 Watch 读取）及本机 <code>AutoBackupManager</code> 轮替快照（每个档案最多保留最新 8 份本机 JSON 副本），不会自动上传至任何服务器。</p>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag crimson"><span>02 · HEALTHKIT 5.1.3</span></span>
@@ -427,7 +380,6 @@
           <li><strong>优雅降级：</strong>拒绝或随时在 iOS「设置 → 隐私与安全性 → 健康」关闭权限后，核心打卡、短剧播放与手动勾选均完全不受影响。</li>
         </ul>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag"><span>03 · CLOUD SYNC</span></span>
@@ -441,7 +393,6 @@
           <li><strong>订阅与买断凭证校验（StoreKit 2 &amp; RevenueCat）：</strong>Pro 自动续期订阅与创始制片人终身典藏版一次买断（同享每 UTC 自然月 200 次自动重置的云端 AI 额度）均由 Apple StoreKit 2 结算（应用绝不接触银行卡号或账单地址）。当你登录云端账号以同步月度 AI 额度时，应用会通过 HTTPS 向购买核验服务商 <strong>RevenueCat</strong> 发送你的应用内匿名账号标识（<code>app_user_id</code>）、商品标识（<code>product_id</code>）及由 Apple 数字签名的 StoreKit 2 交易凭证（<code>JWS</code>），并经安全 Webhook 将有效期或终身权益状态同步至服务端；当你永久注销云端账号时，服务端亦会同步请求删除对应的 RevenueCat 订阅者记录。</li>
         </ul>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag crimson"><span>04 · AI CONSENT 5.1.2(i)</span></span>
@@ -489,7 +440,6 @@
           <li><strong>一键撤回授权：</strong>你可随时在 <code>制片室 → AI 辅助与隐私授权</code> 查阅、修改或一键撤回云端 AI 同意，撤回后立即停止一切远程 AI 传输。</li>
         </ul>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag crimson"><span>05 · ACCOUNT DELETION 5.1.1(v)</span></span>
@@ -504,7 +454,6 @@
           <li><strong>本机与外部备份说明：</strong>应用会同步清除此设备上的本机账号数据、钥匙串凭证、媒体缓存及 8 份本机自动快照。请注意：删除 App 账号<strong>不会</strong>自动取消 Apple ID 订阅（请在删除前通过界面按钮前往 Apple 设置取消续订）；注销时会解除外部自动备份目录绑定并尝试清理由本应用写入且当前可访问的自动镜像快照；但你此前手动导出的文件或处于离线/未挂载外部目录（文件 / iCloud / NAS）中的副本仍由你本人掌控，可能无法被自动清除，请按需自行删除。</li>
         </ul>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag"><span>06 · GLOBAL RIGHTS</span></span>
@@ -519,7 +468,6 @@
         </ul>
       </section>
     </main>
-
     <!-- ==================== 繁體中文 (zh-Hant) ==================== -->
     <main id="lang-zh-Hant" class="lang-panel" lang="zh-Hant">
       <section class="hero-card">
@@ -533,7 +481,6 @@
           <div class="summary-box"><strong>應用程式內永久刪帳</strong>3 步直達永久刪除，支援 Apple 授權撤銷（TN3194）與 Google 帳戶刪除，級聯清除雲端與本機紀錄。</div>
         </div>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag"><span>01 · LOCAL-FIRST</span></span>
@@ -542,7 +489,6 @@
         <p>「主角分鏡」預設於你的 Apple 裝置本機運作。無需註冊或登入即可建立生活主線、記錄每日標準完成（<code>+10</code>）、≤2 分鐘微行動保底（<code>+5</code>）與安心休整（<code>0</code>，絕不倒扣歷史累積點數）、撰寫反思筆記、解鎖 5 幕互動分鏡，並使用主畫面／鎖定畫面小工具與 Apple Watch 離線打卡快照。</p>
         <p>訪客資料僅儲存於裝置本機（含 App Group 容器供小工具與 Watch 讀取）及本機 <code>AutoBackupManager</code> 輪替快照（每個檔案最多保留最新 8 份本機 JSON 副本），不會自動上傳至任何伺服器。</p>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag crimson"><span>02 · HEALTHKIT 5.1.3</span></span>
@@ -555,7 +501,6 @@
           <li><strong>優雅降級：</strong>拒絕或隨時於 iOS「設定 → 隱私權與安全性 → 健康」關閉權限後，核心打卡、短劇播放與手動紀錄均完全不受影響。</li>
         </ul>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag"><span>03 · CLOUD SYNC</span></span>
@@ -569,7 +514,6 @@
           <li><strong>訂閱與買斷憑證驗證（StoreKit 2 &amp; RevenueCat）：</strong>Pro 自動續期訂閱與創始製片人終身典藏版一次買斷（同享每 UTC 自然月 200 次自動重設的雲端 AI 額度）均由 Apple StoreKit 2 結算（應用程式絕不接觸信用卡號碼或帳單地址）。當你登入雲端帳戶以同步月度 AI 額度時，應用程式會透過 HTTPS 向購買驗證服務商 <strong>RevenueCat</strong> 傳送你的應用程式內匿名帳戶識別碼（<code>app_user_id</code>）、商品識別碼（<code>product_id</code>）及由 Apple 數位簽章的 StoreKit 2 交易憑證（<code>JWS</code>），並經安全 Webhook 將有效期或終身權益狀態同步至伺服器；當你永久刪除雲端帳戶時，伺服器亦會同步請求刪除對應的 RevenueCat 訂閱者紀錄。</li>
         </ul>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag crimson"><span>04 · AI CONSENT 5.1.2(i)</span></span>
@@ -617,7 +561,6 @@
           <li><strong>一鍵撤回授權：</strong>你可隨時在 <code>製片室 → AI 輔助與隱私授權</code> 查閱、調整或一鍵撤回雲端 AI 同意，撤回後立即停止所有遠端 AI 傳送。</li>
         </ul>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag crimson"><span>05 · ACCOUNT DELETION 5.1.1(v)</span></span>
@@ -632,7 +575,6 @@
           <li><strong>本機與外部備份說明：</strong>應用程式會同步移除此裝置上的本機帳戶資料、鑰匙圈憑證、媒體快取及 8 份本機自動快照。請注意：刪除 App 帳戶<strong>不會</strong>自動取消 Apple ID 訂閱（請於刪帳前透過畫面按鈕前往 Apple 設定取消續訂）；刪帳時會解除外部自動備份目錄連結並嘗試清理由本應用寫入且目前可存取的自動鏡像快照；但你先前手動匯出的檔案或處於離線／未掛載外部目錄（檔案／iCloud／NAS）中的副本仍由你本人掌控，可能無法被自動清除，請按需自行清理。</li>
         </ul>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag"><span>06 · GLOBAL RIGHTS</span></span>
@@ -647,7 +589,6 @@
         </ul>
       </section>
     </main>
-
     <!-- ==================== English (en) ==================== -->
     <main id="lang-en" class="lang-panel" lang="en">
       <section class="hero-card">
@@ -661,7 +602,6 @@
           <div class="summary-box"><strong>In-App Permanent Deletion</strong>3-tap permanent deletion for Apple (TN3194 revocation) and Google accounts erases cloud &amp; local data and requests RevenueCat deletion.</div>
         </div>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag"><span>01 | LOCAL-FIRST</span></span>
@@ -670,7 +610,6 @@
         <p>ActOne runs locally on your Apple devices by default. Without registering an account, you can create habit mainlines, log daily Standard (<code>+10</code>), &le;2-min micro-action Minimum (<code>+5</code>), or Rest (<code>0</code>, never deducts prior days' points) actions, write reflection notes, play 5-act interactive manga episodes, and use Home/Lock Screen Widgets and Apple Watch offline check-in snapshots.</p>
         <p>Guest records stay solely on your device (including the local App Group container shared with your own Widgets and Apple Watch) plus rolling local JSON snapshots managed by <code>AutoBackupManager</code> (up to 8 newest snapshots per profile). Nothing is uploaded automatically.</p>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag crimson"><span>02 | HEALTHKIT 5.1.3</span></span>
@@ -683,7 +622,6 @@
           <li><strong>Graceful Fallback:</strong> Denying or revoking HealthKit in iOS Settings &rarr; Privacy &amp; Security &rarr; Health never blocks manual check-ins, stories, or core app functionality.</li>
         </ul>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag"><span>03 | CLOUD SYNC</span></span>
@@ -697,7 +635,6 @@
           <li><strong>Purchase &amp; Entitlement Verification (StoreKit 2 &amp; RevenueCat):</strong> Auto-renewable Pro subscriptions and Founding Producer Lifetime one-time unlocks (including 200 UTC-monthly cloud AI credits) are billed solely by Apple StoreKit 2 (ActOne never sees your payment card or billing address). For signed-in accounts synchronizing monthly cloud AI credits, ActOne transmits your pseudonymous app account UUID (<code>app_user_id</code>), purchased product identifier (<code>product_id</code>), and Apple-signed StoreKit 2 transaction receipt (<code>JWS</code>) over HTTPS to <strong>RevenueCat</strong>, which reconciles entitlement status and expiry via signed webhooks; upon confirmed cloud account deletion, our backend also requests deletion of the corresponding RevenueCat subscriber record.</li>
         </ul>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag crimson"><span>04 | AI CONSENT 5.1.2(i)</span></span>
@@ -745,7 +682,6 @@
           <li><strong>1-Tap Withdrawal:</strong> Inspect, change, or withdraw AI consent anytime under <code>Studio &rarr; AI &amp; Privacy</code>. Withdrawal immediately halts all remote AI calls.</li>
         </ul>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag crimson"><span>05 | ACCOUNT DELETION 5.1.1(v)</span></span>
@@ -760,7 +696,6 @@
           <li><strong>Local &amp; External Backup Notes:</strong> Clears local profile data, Keychain tokens, on-demand media caches, and up to 8 local rolling snapshots. Deleting your ActOne account does <strong>not</strong> cancel an active Apple ID subscription—use the in-sheet Manage Apple ID Subscriptions button beforehand. Account deletion unlinks any automatic backup folder and attempts to remove reachable automatic mirror snapshots written by ActOne; however, manually exported files or copies in offline/unreachable external locations (Files, iCloud Drive, or NAS) remain under your control and may not be removed automatically.</li>
         </ul>
       </section>
-
       <section class="panel">
         <div class="sec-head">
           <span class="skew-tag"><span>06 | GLOBAL RIGHTS</span></span>
@@ -775,65 +710,156 @@
         </ul>
       </section>
     </main>
-
+    <!-- ==================== 日本語 (ja) ==================== -->
+    <main id="lang-ja" class="lang-panel" lang="ja">
+      <section class="hero-card">
+        <span class="skew-tag"><span>PRIVACY POLICY · 日本語</span></span>
+        <h1>ActOne · プライバシーポリシー</h1>
+        <p class="hero-sub">本ポリシーは、iPhone、iPad、Apple Watch、ウィジェットおよび <code>https://allennkp.github.io/actone-legal/</code> で提供される『ActOne: マンガ習慣シアター』（個人情報取扱事業者：Duan Jialin）に適用されます。本アプリはローカルファースト設計であり、広告SDKゼロ、他社横断トラッキングゼロ、データ最小化を徹底しています。</p>
+        <div class="summary-grid">
+          <div class="summary-box"><strong>ゲストモード完全対応</strong>アカウント登録なしで目標作成、+10/+5/0記録、5言語オフラインボイス、ウィジェット、Watch単体利用が可能です。</div>
+          <div class="summary-box"><strong>HealthKit ゼロ送信</strong>ワークアウト、睡眠、マインドフルネスデータは端末メモリ内のみで処理され、外部サーバーやAIへ一切送信されません。</div>
+          <div class="summary-box"><strong>AI 事前同意制</strong>送信項目を確認し明示的に同意するまで外部AI通信は発生しません。「スタジオ → AIとプライバシー」からいつでも撤回可能です。</div>
+          <div class="summary-box"><strong>アプリ内アカウント完全削除</strong>Apple（TN3194トークン失効）およびGoogleアカウントとも3タップでクラウドと端末データを完全消去できます。</div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="sec-head"><span class="skew-tag"><span>01 · LOCAL-FIRST</span></span><h2>ローカルファースト設計とゲストモード</h2></div>
+        <p>ActOneは初期状態で端末内のみで動作します。ログイン不要で標準達成（<code>+10</code>）、2分以内の最低一歩（<code>+5</code>）、休養日（<code>0</code>・減点なし）を記録でき、データは端末内のApp Groupコンテナおよび <code>AutoBackupManager</code>（プロファイルごとに最新8件のJSONスナップショット）にのみ保存されます。</p>
+      </section>
+      <section class="panel">
+        <div class="sec-head"><span class="skew-tag crimson"><span>02 · HEALTHKIT 5.1.3</span></span><h2>Apple HealthKit ゼロ送信保証（Guideline 5.1.3）</h2></div>
+        <div class="callout">Apple App Store審査ガイドライン 5.1.3 厳守：HealthKitデータは日次目標の照合と過去30日間のリズム比較のために端末メモリ内でのみ読み取られ、当社サーバー、AI事業者（Google Gemini / OpenAI）、広告事業者または第三者へ送信・販売されることは一切ありません。</div>
+        <ul>
+          <li><strong>任意の読み取り範囲：</strong>ユーザーがiOSの「ヘルスケア」権限を許可した場合のみ、運動距離、ワークアウト時間、マインドフルネス時間、睡眠分析を端末内で読み取ります（累積照合距離はバックアップ対象外の端末専用ファイル <code>isExcludedFromBackup = true</code> に隔離保存されます）。権限を拒否・解除しても手動チェックインやドラマ再生には一切影響しません。</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <div class="sec-head"><span class="skew-tag"><span>03 · CLOUD SYNC</span></span><h2>Sign in with Apple / Google OAuth と Supabase 暗号化クラウド同期</h2></div>
+        <p>ユーザーが任意で <strong>Sign in with Apple</strong> または <strong>Google OAuth</strong>（<code>ASWebAuthenticationSession</code> + PKCE）による同期を有効にした場合のみ、基本的なメールアドレス、アカウント識別子、標準OIDC基本プロフィールメタデータ（画面上はマスク済みメールのみ表示）を認証およびシンガポールリージョン（<code>ap-southeast-1</code>）の <strong>Supabase</strong> 同期に使用します（連絡先やGoogleドライブ権限は要求せず、広告追跡にも一切使用しません）。</p>
+        <ul>
+          <li><strong>セキュリティと検証（StoreKit 2 &amp; RevenueCat）：</strong>通信はTLSで暗号化され、Row Level Security（RLS）とiOSキーチェーンで保護されます。削除は <code>deletedAt</code> トゥームストーンで同期されます。課金決済はApple StoreKit 2が処理し、ログイン中の月次AI枠（月200回）同期のために匿名ID（<code>app_user_id</code>）、商品ID（<code>product_id</code>）、Apple署名済み取引証憑（<code>JWS</code>）を <strong>RevenueCat</strong> へHTTPS送信します。</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <div class="sec-head"><span class="skew-tag crimson"><span>04 · AI CONSENT 5.1.2(i)</span></span><h2>任意のクラウドAI機能と明示的な事前同意（Guideline 5.1.2(i)）</h2></div>
+        <p>5幕ドラマと日常ボイスはすべて内蔵オフライン資産で動作します。任意のクラウドAI（つまずき分解 <code>obstacle</code> 1枠、エピソード推敲 <code>episode</code> 1枠、Proステージ背景 <code>poster_art</code> 10枠）は、送信フィールドを確認し事前同意した場合のみ <strong>Google Gemini</strong>（香港以外のテキストは <strong>OpenAI</strong> 併用可；中国本土のAI事業者である <strong>DeepSeek</strong> は初期設定で完全に無効化）へ最小限のデータを送信します（日記本文は <code>episode</code> / <code>poster_art</code> から除外され、基盤モデルの学習には使用されません）。暗号化テキスト再送バッファは <strong>24時間</strong>、画像バッファは <strong>15分</strong> で自動失効し、<code>スタジオ → AIとプライバシー</code> からいつでもワンタップで同意を撤回できます。</p>
+      </section>
+      <section class="panel">
+        <div class="sec-head"><span class="skew-tag crimson"><span>05 · ACCOUNT DELETION 5.1.1(v)</span></span><h2>アプリ内でのアカウント完全削除（Guideline 5.1.1(v)）</h2></div>
+        <p><strong>操作経路：</strong><code>タブ3「スタジオ」 → アカウントとクラウド同期 → アカウントと全データを永久削除</code>。Appleアカウントはトークン失効（TN3194）、Googleアカウントは認証済み削除（および <code>myaccount.google.com/permissions</code> での連携解除案内）に対応し、Supabaseデータの一括消去、RevenueCat購読者削除リクエスト、端末データ・キーチェーン消去を実行します。</p>
+      </section>
+      <section class="panel">
+        <div class="sec-head"><span class="skew-tag"><span>06 · GLOBAL RIGHTS</span></span><h2>日本の個人情報保護法（APPI）・PDPO・GDPR・CCPA・PDPA に基づく権利</h2></div>
+        <p><code>NSPrivacyTracking = false</code> により横断追跡は行いません。日本の個人情報保護法（APPI）、香港PDPO、EU GDPR、米国CCPA、台湾・シンガポール・マレーシアPDPAに基づき、データの開示・JSON/CSV書き出し、訂正、削除、同意撤回をいつでも行えます。事業者：<strong>Duan Jialin</strong>（<a href="mailto:actone.allen@gmail.com">actone.allen@gmail.com</a>）。本人確認後 <strong>15営業日以内</strong> に対応いたします。</p>
+      </section>
+    </main>
+    <!-- ==================== 한국어 (ko) ==================== -->
+    <main id="lang-ko" class="lang-panel" lang="ko">
+      <section class="hero-card">
+        <span class="skew-tag"><span>PRIVACY POLICY · 한국어</span></span>
+        <h1>ActOne · 개인정보 처리방침</h1>
+        <p class="hero-sub">본 방침은 iPhone, iPad, Apple Watch, 위젯 및 <code>https://allennkp.github.io/actone-legal/</code>에서 제공되는 ‘ActOne: 웹툰 습관 시어터’(개인정보처리자: Duan Jialin)에 적용됩니다. ActOne은 로컬 우선 아키텍처로 설계되어 제3자 광고 SDK 제로, 앱 간 추적 제로, 최소 수집 원칙을 준수합니다.</p>
+        <div class="summary-grid">
+          <div class="summary-box"><strong>100% 게스트 로컬 사용</strong>회원가입 없이 목표 생성, +10/+5/0 체크인, 5개 국어 내장 보이스, 위젯 및 Watch 단독 사용이 가능합니다.</div>
+          <div class="summary-box"><strong>HealthKit 제로 업로드</strong>운동, 수면, 마음챙김 데이터는 오직 기기 메모리 안에서만 처리되며 외부 서버나 AI로 절대 전송되지 않습니다.</div>
+          <div class="summary-box"><strong>AI 사전 명시적 동의</strong>전송 필드를 직접 확인하고 동의하기 전에는 원격 AI 호출이 발생하지 않으며 ‘스튜디오 → AI 및 개인정보’에서 원탭 철회 가능합니다.</div>
+          <div class="summary-box"><strong>앱 내 계정 영구 삭제</strong>Apple(TN3194 토큰 해지) 및 Google 계정 모두 3탭으로 클라우드와 기기 데이터를 완전히 삭제할 수 있습니다.</div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="sec-head"><span class="skew-tag"><span>01 · LOCAL-FIRST</span></span><h2>로컬 우선 설계 및 게스트 모드</h2></div>
+        <p>ActOne은 기본적으로 사용자의 Apple 기기 로컬에서 작동합니다. 로그인 없이 표준 완료(<code>+10</code>), 2분 이하 최소 한 걸음(<code>+5</code>), 휴식(<code>0</code>·감점 없음)을 기록할 수 있으며, 게스트 기록은 기기 내 App Group 컨테이너와 <code>AutoBackupManager</code>(프로필당 최신 8개 로컬 JSON 스냅샷)에만 보관됩니다.</p>
+      </section>
+      <section class="panel">
+        <div class="sec-head"><span class="skew-tag crimson"><span>02 · HEALTHKIT 5.1.3</span></span><h2>Apple HealthKit 제로 업로드 보장 (Guideline 5.1.3)</h2></div>
+        <div class="callout">Apple App Store 심사 가이드라인 5.1.3 준수: HealthKit 데이터는 일일 목표 검증 및 최근 30일 리듬 비교를 위해 오직 기기 메모리 내에서만 읽히며, 당사 서버, AI 제공사(Google Gemini / OpenAI), 광고주 또는 제3자에게 절대 업로드되거나 판매되지 않습니다.</div>
+        <ul>
+          <li><strong>선택형 읽기 범위:</strong> 사용자가 iOS 건강 권한을 직접 허용한 경우에만 운동 거리, 운동 시간, 마음챙김 시간, 수면 분석을 로컬에서 읽습니다(누적 검증 거리는 백업 제외 로컬 전용 파일 <code>isExcludedFromBackup = true</code>에 격리 저장). 권한을 거부해도 수동 체크인과 드라마 감상에는 아무런 제약이 없습니다.</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <div class="sec-head"><span class="skew-tag"><span>03 · CLOUD SYNC</span></span><h2>Sign in with Apple / Google OAuth 및 Supabase 암호화 클라우드 동기화</h2></div>
+        <p>사용자가 자발적으로 <strong>Sign in with Apple</strong> 또는 <strong>Google OAuth</strong>(<code>ASWebAuthenticationSession</code> + PKCE) 동기화를 켠 경우에만 기본 이메일, 고유 계정 ID, 표준 OIDC 기본 프로필 메타데이터(앱 화면에는 마스킹된 이메일만 표시)를 인증 및 싱가포르 리전(<code>ap-southeast-1</code>) <strong>Supabase</strong> 동기화 목적으로만 처리합니다(연락처·Google 드라이브 권한 미요청, 광고 추적 미사용).</p>
+        <ul>
+          <li><strong>보안 및 구독 검증 (StoreKit 2 &amp; RevenueCat):</strong> 전송 구간 TLS 암호화, 행 수준 보안(RLS), iOS 키체인 저장 및 <code>deletedAt</code> 삭제 마커를 적용합니다. 결제는 Apple StoreKit 2가 전담하며, 로그인 계정의 월간 AI 크레딧(월 200회) 동기화를 위해 가명 앱 ID(<code>app_user_id</code>), 상품 ID(<code>product_id</code>), Apple 서명 영수증(<code>JWS</code>)을 <strong>RevenueCat</strong>에 HTTPS로 전송합니다.</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <div class="sec-head"><span class="skew-tag crimson"><span>04 · AI CONSENT 5.1.2(i)</span></span><h2>선택형 클라우드 AI 및 사전 명시적 동의 (Guideline 5.1.2(i))</h2></div>
+        <p>핵심 5막 드라마와 보이스는 내장 오프라인 자산으로 작동합니다. 선택형 클라우드 AI(막힘 코칭 <code>obstacle</code> 1크레딧, 에피소드 다듬기 <code>episode</code> 1크레딧, Pro 무대 배경 <code>poster_art</code> 10크레딧)는 사전 동의 후에만 <strong>Google Gemini</strong>(홍콩 외 텍스트는 <strong>OpenAI</strong> 병행 가능하며, 중국 본토 AI 제공사인 <strong>DeepSeek</strong>는 기본값으로 완전히 비활성화됨)로 최소 필드만 전송하며(일기 원문은 <code>episode</code> / <code>poster_art</code>에서 제외, AI 모델 학습에 미사용), 암호화 텍스트 재시도 캐시는 <strong>24시간</strong>, 이미지 캐시는 <strong>15분</strong> 후 자동 만료되며 <code>스튜디오 → AI 및 개인정보</code>에서 언제든 원탭으로 철회할 수 있습니다.</p>
+      </section>
+      <section class="panel">
+        <div class="sec-head"><span class="skew-tag crimson"><span>05 · ACCOUNT DELETION 5.1.1(v)</span></span><h2>앱 내 계정 및 전체 데이터 영구 삭제 (Guideline 5.1.1(v))</h2></div>
+        <p><strong>정확한 경로:</strong> <code>하단 탭 3 ‘스튜디오’ → 계정 및 동기화 관리 → 계정 및 모든 데이터 영구 삭제</code>. Apple 계정은 토큰 해지(TN3194), Google 계정은 인증된 즉시 삭제(및 <code>myaccount.google.com/permissions</code> 연결 해제 안내)를 수행하며 Supabase 연쇄 삭제, RevenueCat 구독자 삭제 요청, 로컬/키체인 데이터 초기화를 일괄 실행합니다.</p>
+      </section>
+      <section class="panel">
+        <div class="sec-head"><span class="skew-tag"><span>06 · GLOBAL RIGHTS</span></span><h2>한국 개인정보 보호법(PIPA)·PDPO·GDPR·CCPA·PDPA 권리 안내</h2></div>
+        <p><code>NSPrivacyTracking = false</code>로 앱 간 추적을 수행하지 않습니다. 대한민국 개인정보 보호법(PIPA), 홍콩 PDPO, EU GDPR, 미국 CCPA, 대만·싱가포르·말레이시아 PDPA에 따라 언제든 JSON/CSV 내보내기, 정정, 삭제, 동의 철회를 요청하실 수 있습니다. 개인정보처리자: <strong>Duan Jialin</strong> (<a href="mailto:actone.allen@gmail.com">actone.allen@gmail.com</a>). 본인 확인 후 <strong>15영업일 이내</strong>에 성실히 답변 및 처리합니다.</p>
+      </section>
+    </main>
     <footer>
       <div>&copy; 2026 Duan Jialin | 主角分镜 · 主角分鏡 · ActOne | <a href="https://allennkp.github.io/actone-legal/">https://allennkp.github.io/actone-legal/</a></div>
       <div>Privacy &amp; Support: <a href="mailto:actone.allen@gmail.com">actone.allen@gmail.com</a></div>
     </footer>
   </div>
-
   <script>
     (function () {
-      var VALID = { 'zh-Hans': true, 'zh-Hant': true, 'en': true };
+      var VALID = { 'zh-Hans': true, 'zh-Hant': true, 'en': true, 'ja': true, 'ko': true };
       var BRAND = {
         'zh-Hans': '主角分镜 · 真实行动剧场',
         'zh-Hant': '主角分鏡 · 真實行動劇場',
-        'en': 'ActOne | Manga Habit Theater'
+        'en': 'ActOne | Manga Habit Theater',
+        'ja': 'ActOne: マンガ習慣シアター',
+        'ko': 'ActOne: 웹툰 습관 시어터'
       };
       var TITLES = {
         'zh-Hans': '隐私政策 · 主角分镜',
         'zh-Hant': '隱私政策 · 主角分鏡',
-        'en': 'Privacy Policy | ActOne'
+        'en': 'Privacy Policy | ActOne',
+        'ja': 'プライバシーポリシー · ActOne',
+        'ko': '개인정보 처리방침 · ActOne'
       };
       var NAV_LABELS = {
         'zh-Hans': { index: '首页', privacy: '隐私政策', terms: '服务条款', support: '帮助支持' },
         'zh-Hant': { index: '首頁', privacy: '隱私政策', terms: '服務條款', support: '幫助支援' },
-        'en': { index: 'Home', privacy: 'Privacy Policy', terms: 'Terms of Service', support: 'Support' }
+        'en': { index: 'Home', privacy: 'Privacy Policy', terms: 'Terms of Service', support: 'Support' },
+        'ja': { index: 'ホーム', privacy: 'プライバシー', terms: '利用規約', support: 'サポート' },
+        'ko': { index: '홈', privacy: '개인정보 처리방침', terms: '이용약관', support: '고객 지원' }
       };
-
       function detectInitialLang() {
         try {
           var q = new URLSearchParams(window.location.search).get('lang');
           if (q && VALID[q]) return q;
           if (q && /^zh-(hk|tw|mo|hant)/i.test(q)) return 'zh-Hant';
           if (q && /^zh/i.test(q)) return 'zh-Hans';
+          if (q && /^ja/i.test(q)) return 'ja';
+          if (q && /^ko/i.test(q)) return 'ko';
           if (q && /^en/i.test(q)) return 'en';
         } catch (_) {}
         var nav = (navigator.language || 'zh-Hans').toLowerCase();
         if (nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-mo') === 0 || nav.indexOf('zh-hant') === 0) return 'zh-Hant';
         if (nav.indexOf('zh') === 0) return 'zh-Hans';
+        if (nav.indexOf('ja') === 0) return 'ja';
+        if (nav.indexOf('ko') === 0) return 'ko';
         return 'en';
       }
-
       function applyLang(lang, pushUrl) {
         if (!VALID[lang]) lang = 'zh-Hans';
         document.documentElement.lang = lang;
         document.title = TITLES[lang];
         var brandEl = document.getElementById('brand-heading');
         if (brandEl) brandEl.textContent = BRAND[lang];
-
         var panels = document.querySelectorAll('.lang-panel');
         for (var i = 0; i < panels.length; i++) {
           panels[i].hidden = (panels[i].id !== 'lang-' + lang);
         }
-
         var buttons = document.querySelectorAll('.lang-btn[data-lang]');
         for (var j = 0; j < buttons.length; j++) {
           var active = buttons[j].getAttribute('data-lang') === lang;
           buttons[j].classList.toggle('is-active', active);
           buttons[j].setAttribute('aria-selected', active ? 'true' : 'false');
         }
-
         var navLinks = document.querySelectorAll('.nav-link[data-page]');
         for (var k = 0; k < navLinks.length; k++) {
           var page = navLinks[k].getAttribute('data-page');
@@ -842,7 +868,6 @@
           }
           navLinks[k].setAttribute('href', page + '.html?lang=' + encodeURIComponent(lang));
         }
-
         if (pushUrl && window.history && window.history.replaceState) {
           try {
             var u = new URL(window.location.href);
@@ -852,7 +877,6 @@
           } catch (_) {}
         }
       }
-
       var buttons = document.querySelectorAll('.lang-btn[data-lang]');
       for (var i = 0; i < buttons.length; i++) {
         buttons[i].addEventListener('click', function (ev) {
@@ -860,7 +884,6 @@
           applyLang(this.getAttribute('data-lang'), true);
         });
       }
-
       applyLang(detectInitialLang(), false);
     })();
   </script>

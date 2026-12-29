@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "minSupportedVersion": "1.0.0",
+  "latestVersion": "1.0.0",
+  "killSwitches": {
+    "cloudSync": false,
+    "aiInspiration": false,
+    "mediaPackDownload": false
+  }
+}
