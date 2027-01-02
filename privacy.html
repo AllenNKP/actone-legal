@@ -345,7 +345,7 @@
         <a class="lang-btn" role="tab" href="#lang-ja" data-lang="ja" aria-selected="false" aria-controls="lang-ja">日本語</a>
         <a class="lang-btn" role="tab" href="#lang-ko" data-lang="ko" aria-selected="false" aria-controls="lang-ko">한국어</a>
       </div>
-      <div class="meta-pill">Version 1.0 | Effective 2026-12-27 | <a href="https://allennkp.github.io/actone-legal/privacy.html">allennkp.github.io/actone-legal/privacy.html</a></div>
+      <div class="meta-pill">Version 1.0 | Effective 2027-01-02 | <a href="https://allennkp.github.io/actone-legal/privacy.html">allennkp.github.io/actone-legal/privacy.html</a></div>
     </div>
     <!-- ==================== 简体中文 (zh-Hans) ==================== -->
     <main id="lang-zh-Hans" class="lang-panel" lang="zh-Hans">
@@ -376,7 +376,7 @@
         <div class="callout">严格遵守 Apple App Store 审核指南 5.1.3：所有来自 Apple HealthKit 的健康与运动数据仅在你的 iPhone 本机内存中读取与计算，绝不上传至我们的服务器、绝不发送给任何 AI 服务商、绝不用于广告、营销、用户画像或数据挖掘，亦绝不出售或披露给第三方。</div>
         <ul>
           <li><strong>读取范围（完全可选）：</strong>仅在你主动授予系统健康权限后，于本机只读访问「运动距离」、「锻炼时长」、「正念时长」与「睡眠分析」。</li>
-          <li><strong>唯一用途：</strong>在本机核验你当日的目标行动进度（累计验证距离仅存于此设备排除备份的本机隔离文件 <code>isExcludedFromBackup = true</code>），并在「连载与战报」的自我洞察视图中于本机内存即时对比近 30 天睡眠、锻炼与打卡节律关联。</li>
+          <li><strong>唯一用途：</strong>在本机核验你当日的目标行动进度（累计验证距离仅存于此设备排除备份的本机隔离文件 <code>isExcludedFromBackup = true</code>），并在「连载与战报」的自我洞察视图中于本机内存即时对比近 30 天睡眠、锻炼与打卡节律关联。由 HealthKit 自动核验结算的打卡日同样严格排除在所有第三方 AI 请求（含剧集润色与 Pro 剧照阶段）、复制匿名诊断及 Apple <code>SKAdNetwork</code> 粗粒度转化回传之外。</li>
           <li><strong>优雅降级：</strong>拒绝或随时在 iOS「设置 → 隐私与安全性 → 健康」关闭权限后，核心打卡、短剧播放与手动勾选均完全不受影响。</li>
         </ul>
       </section>
@@ -400,7 +400,7 @@
         </div>
         <p>日常反馈与 5 幕核心剧集均优先由本机规则引擎与离线语音驱动。仅当你主动触发可选云端 AI 功能、审阅即将发送的精确字段并点击同意后，应用才会通过加密网关调用以下外部 AI 服务商（遵守 Apple 审核指南 5.1.2(i)）：</p>
         <ul>
-          <li><strong>AI 服务商披露：</strong>主要使用 <strong>Google Gemini</strong>（香港以外地区文本路由可辅以 <strong>OpenAI</strong>）；中国内地 AI 服务商（如 DeepSeek）默认完全关闭。所有合作服务商均按 API 商业条款处理，<strong>绝不使用你的个人笔记或请求数据训练通用基础模型</strong>。</li>
+          <li><strong>AI 服务商披露与分范围同意：</strong>请求经应用安全网关主要路由至 <strong>Google Gemini</strong>（依据设备地区设置，香港以外地区若启用 <strong>OpenAI</strong> 亦可作为文本路由；中国内地服务商如 DeepSeek 默认完全关闭）。所有合作服务商均按 API 商业条款处理，<strong>绝不使用你的个人笔记或请求数据训练通用基础模型</strong>。授权严格按范围分离：同意无个人文本的 <code>poster_art</code> 舞台预设或统计类 <code>episode</code> 润色，绝不会默认授权发送目标名与卡点原文的 <code>obstacle</code> 卡点拆解，后者必须单独明确同意。</li>
           <li><strong>精确最小化传输字段：</strong></li>
         </ul>
         <div class="table-wrap">
@@ -423,19 +423,21 @@
               <tr>
                 <td>剧集润色（<code>episode</code>）</td>
                 <td>1 点</td>
-                <td>统计截止日、成长点数、行动/标准/保底/成果计数、最近最多 8 条匿名化记录（日期、状态、来源编号）及内置公开剧本预设 <code>worldArchetype</code>（自定义目标传 <code>nil</code>）</td>
+                <td>统计截止日、成长点数、行动/标准/保底/成果计数、最近最多 8 条假名化记录（日期、状态、记录 UUID）及内置公开剧本预设 <code>worldArchetype</code>（自定义目标传 <code>nil</code>）</td>
                 <td><strong>不含目标标题文本、日记正文、笔记或作品原文</strong></td>
               </tr>
               <tr>
                 <td>Pro 舞台剧照背景（<code>poster_art</code>）</td>
                 <td>10 点</td>
-                <td>仅 5 个非个人枚举标记：剧本世界、画风、同行语气、阶段、海报比例</td>
+                <td>仅 5 个非个人枚举标记：剧本世界、画风、同行语气、阶段（同样排除 HealthKit 打卡日）、海报比例</td>
                 <td><strong>零个人文本、零姓名、零打卡记录</strong></td>
               </tr>
             </tbody>
           </table>
         </div>
         <ul>
+          <li><strong>应用内 AI 内容安全举报与 180 天保留期（Guideline 1.2）：</strong>任意 AI 生成结果旁均内置「举报/反馈不当 AI 内容」与立即隐藏按钮。已登录用户提交举报时，应用会向服务端安全审核表（<code>public.ai_content_reports</code>）发送账号 ID（<code>user_id</code>）、回执编号（<code>receipt_id</code>）、功能表面（<code>surface</code>）、举报原因（<code>reason</code>）、选填补充说明（最多 500 字符）、应用版本与语言，严格仅用于内容安全复核。举报记录最长保留 <strong>180 天</strong>后自动清理，并在永久注销账号时级联立即清除；未登录或离线时仅在本机保存不含补充说明的离线回执编号（注销时同步清除）。</li>
+          <li><strong>隐私保护安装归因（SKAdNetwork）：</strong>应用不使用 IDFA，不进行跨应用追踪；仅在首次立约开局、手动达成第 3 个非 HealthKit 行动日及 Pro 转化里程碑时，向系统提交不含个人身份的 Apple <code>SKAdNetwork</code> 粗粒度转化值（HealthKit 自动核验打卡日严格排除）。</li>
           <li><strong>短期加密重放过期：</strong>为防止网络重试重复扣费，加密 AI 文本重放缓存于 <strong>24 小时</strong>后自动过期清除，大图密文（&gt;128 KiB）于 <strong>15 分钟</strong>后自动过期（每账号最多保留最新 2 份）。</li>
           <li><strong>一键撤回授权：</strong>你可随时在 <code>制片室 → AI 辅助与隐私授权</code> 查阅、修改或一键撤回云端 AI 同意，撤回后立即停止一切远程 AI 传输。</li>
         </ul>
@@ -497,7 +499,7 @@
         <div class="callout">嚴格遵守 Apple App Store 審核指南 5.1.3：所有來自 Apple HealthKit 的健康與運動資料僅在你的 iPhone 本機記憶體內讀取與運算，絕不上傳至我們的伺服器、絕不傳送予任何 AI 供應商、絕不用於廣告、行銷、用戶畫像或資料探勘，亦絕不出售或揭露予第三方。</div>
         <ul>
           <li><strong>讀取範圍（完全選用）：</strong>僅在你主動授予系統健康權限後，於本機唯讀存取「運動距離」、「體能訓練時間」、「正念分鐘數」與「睡眠分析」。</li>
-          <li><strong>唯一用途：</strong>於本機核對當日習慣行動進度（累積驗證距離僅存於此裝置排除備份的本機隔離檔案 <code>isExcludedFromBackup = true</code>），並在「連載與戰報」的自我洞察頁面中，於本機記憶體即時比對近 30 天睡眠、運動與行動節律關聯。</li>
+          <li><strong>唯一用途：</strong>於本機核對當日習慣行動進度（累積驗證距離僅存於此裝置排除備份的本機隔離檔案 <code>isExcludedFromBackup = true</code>），並在「連載與戰報」的自我洞察頁面中，於本機記憶體即時比對近 30 天睡眠、運動與行動節律關聯。由 HealthKit 自動核驗結算的打卡日同樣嚴格排除在所有第三方 AI 請求（含劇集潤飾與 Pro 劇照階段）、複製匿名診斷及 Apple <code>SKAdNetwork</code> 粗粒度轉化回傳之外。</li>
           <li><strong>優雅降級：</strong>拒絕或隨時於 iOS「設定 → 隱私權與安全性 → 健康」關閉權限後，核心打卡、短劇播放與手動紀錄均完全不受影響。</li>
         </ul>
       </section>
@@ -521,7 +523,7 @@
         </div>
         <p>日常回饋與 5 幕核心劇集皆優先由本機規則引擎與離線原聲驅動。僅當你主動觸發選用雲端 AI 功能、檢視即將傳送的精確欄位並點選同意後，應用程式才會經加密閘道呼叫以下外部 AI 供應商（符合 Apple 審核指南 5.1.2(i)）：</p>
         <ul>
-          <li><strong>AI 供應商揭露：</strong>主要採用 <strong>Google Gemini</strong>（香港以外地區文字路由可輔以 <strong>OpenAI</strong>）；中國內地 AI 供應商（如 DeepSeek）預設完全關閉。所有合作供應商均受 API 商業條款約束，<strong>絕不使用你的個人筆記或請求資料訓練通用基礎模型</strong>。</li>
+          <li><strong>AI 供應商揭露與分範圍同意：</strong>請求經應用程式安全閘道主要路由至 <strong>Google Gemini</strong>（依據裝置地區設定，香港以外地區若啟用 <strong>OpenAI</strong> 亦可作為文字路由；中國內地供應商如 DeepSeek 預設完全關閉）。所有合作供應商均受 API 商業條款約束，<strong>絕不使用你的個人筆記或請求資料訓練通用基礎模型</strong>。授權嚴格按範圍分離：同意無個人文字的 <code>poster_art</code> 舞台預設或統計類 <code>episode</code> 潤飾，絕不會預設授權傳送目標名與卡點原文的 <code>obstacle</code> 卡點拆解，後者必須單獨明確同意。</li>
           <li><strong>精確最小化傳送欄位：</strong></li>
         </ul>
         <div class="table-wrap">
@@ -544,19 +546,21 @@
               <tr>
                 <td>劇集潤飾（<code>episode</code>）</td>
                 <td>1 點</td>
-                <td>統計截止日、成長點數、行動／標準／保底／成果計數、最近最多 8 筆匿名化紀錄（日期、狀態、來源編號）及內建公開劇本預設 <code>worldArchetype</code>（自訂目標傳 <code>nil</code>）</td>
+                <td>統計截止日、成長點數、行動／標準／保底／成果計數、最近最多 8 筆假名化紀錄（日期、狀態、紀錄 UUID）及內建公開劇本預設 <code>worldArchetype</code>（自訂目標傳 <code>nil</code>）</td>
                 <td><strong>不含目標標題文字、日記正文、筆記或作品原文</strong></td>
               </tr>
               <tr>
                 <td>Pro 舞台劇照背景（<code>poster_art</code>）</td>
                 <td>10 點</td>
-                <td>僅 5 個非個人列舉標記：劇本世界、畫風、同行語氣、階段、海報比例</td>
+                <td>僅 5 個非個人列舉標記：劇本世界、畫風、同行語氣、階段（同樣排除 HealthKit 打卡日）、海報比例</td>
                 <td><strong>零個人文字、零姓名、零打卡紀錄</strong></td>
               </tr>
             </tbody>
           </table>
         </div>
         <ul>
+          <li><strong>應用程式內 AI 內容安全檢舉與 180 天保留期（Guideline 1.2）：</strong>任意 AI 生成結果旁均內建「檢舉／回饋不當 AI 內容」與立即隱藏按鈕。已登入使用者提交檢舉時，應用程式會向伺服器安全審核表（<code>public.ai_content_reports</code>）傳送帳號 ID（<code>user_id</code>）、回執編號（<code>receipt_id</code>）、功能表面（<code>surface</code>）、檢舉原因（<code>reason</code>）、選填補充說明（最多 500 字元）、應用版本與語言，嚴格僅用於內容安全覆核。檢舉紀錄最長保留 <strong>180 天</strong>後自動清理，並於永久註銷帳戶時級聯立即清除；未登入或離線時僅於本機儲存不含補充說明的離線回執編號（註銷時同步清除）。</li>
+          <li><strong>隱私保護安裝歸因（SKAdNetwork）：</strong>應用程式不使用 IDFA，不進行跨應用追蹤；僅在首次立約開局、手動達成第 3 個非 HealthKit 行動日及 Pro 轉化里程碑時，向系統提交不含個人身分的 Apple <code>SKAdNetwork</code> 粗粒度轉化值（HealthKit 自動核驗打卡日嚴格排除）。</li>
           <li><strong>短期加密重放過期：</strong>為避免網路重試重複扣點，加密 AI 文字重放快取於 <strong>24 小時</strong>後自動過期清除，大圖密文（&gt;128 KiB）於 <strong>15 分鐘</strong>後自動過期（每帳戶最多保留最新 2 份）。</li>
           <li><strong>一鍵撤回授權：</strong>你可隨時在 <code>製片室 → AI 輔助與隱私授權</code> 查閱、調整或一鍵撤回雲端 AI 同意，撤回後立即停止所有遠端 AI 傳送。</li>
         </ul>
@@ -618,7 +622,7 @@
         <div class="callout">Strict Apple App Store Guideline 5.1.3 commitment: HealthKit data is read ONLY on-device in memory to verify daily habit progress and compute 30-day rhythm correlations. Raw HealthKit samples and derived health insights are NEVER uploaded to our servers, NEVER sent to AI providers, NEVER shared with third parties, and NEVER used for advertising, marketing, or data mining.</div>
         <ul>
           <li><strong>Optional Read-Only Scope:</strong> Only if you explicitly grant iOS Health permission does ActOne read workout distance, exercise duration, mindful sessions, and sleep analysis locally.</li>
-          <li><strong>Single Purpose:</strong> On-device verification of daily habit milestones (cumulative verified distance is isolated in a device-only file marked <code>isExcludedFromBackup = true</code>) and local in-memory 30-day correlation views inside Serials &amp; Log.</li>
+          <li><strong>Single Purpose &amp; Strict Exclusion:</strong> On-device verification of daily habit milestones (cumulative verified distance is isolated in a device-only file marked <code>isExcludedFromBackup = true</code>) and local in-memory 30-day correlation views inside Serials &amp; Log. Check-in days settled automatically by HealthKit verification are strictly excluded from all third-party AI payloads (both episode polish and Pro poster stage calculation), copied anonymous diagnostics, and Apple <code>SKAdNetwork</code> conversion postbacks.</li>
           <li><strong>Graceful Fallback:</strong> Denying or revoking HealthKit in iOS Settings &rarr; Privacy &amp; Security &rarr; Health never blocks manual check-ins, stories, or core app functionality.</li>
         </ul>
       </section>
@@ -642,7 +646,7 @@
         </div>
         <p>Daily praise and core 5-act stories run locally with offline voices. Only when you explicitly opt in, inspect the transmitted fields, and grant prior consent does ActOne send minimal payloads through our encrypted AI gateway:</p>
         <ul>
-          <li><strong>Named AI Subprocessors:</strong> <strong>Google Gemini</strong> (and <strong>OpenAI</strong> for text outside Hong Kong); Mainland China AI providers (e.g., DeepSeek) are disabled by default. API providers are contractually barred from training foundation models on your notes or prompts.</li>
+          <li><strong>Named AI Subprocessors &amp; Per-Scope Consent:</strong> Requests route via our encrypted gateway primarily to <strong>Google Gemini</strong> (based on device region setting, with optional <strong>OpenAI</strong> for text outside Hong Kong if enabled; Mainland China providers such as DeepSeek are disabled by default). API providers are contractually barred from training foundation models on your notes or prompts. Consent is strictly per scope: approving non-personal <code>poster_art</code> presets or statistical <code>episode</code> polish never implicitly authorizes personal-text <code>obstacle</code> coaching (which always requires separate explicit opt-in).</li>
           <li><strong>Exact Minimal Transmitted Fields:</strong></li>
         </ul>
         <div class="table-wrap">
@@ -665,19 +669,21 @@
               <tr>
                 <td>Episode Polish (<code>episode</code>)</td>
                 <td>1 credit</td>
-                <td>Language, cutoff date, Growth Points, action/standard/minimum/work counts, anonymized dates/statuses/source IDs for up to 8 recent entries, plus optional public catalog <code>worldArchetype</code> (custom goals send <code>nil</code>)</td>
+                <td>Language, cutoff date, Growth Points, action/standard/minimum/work counts, dates/statuses/pseudonymous record UUIDs for up to 8 recent non-HealthKit entries, plus optional public catalog <code>worldArchetype</code> (custom goals send <code>nil</code>)</td>
                 <td><strong>Goal title text, diary notes, and work samples</strong></td>
               </tr>
               <tr>
                 <td>Pro Stage Backdrop (<code>poster_art</code>)</td>
                 <td>10 credits</td>
-                <td>5 non-personal enum tokens only: story archetype, art style, companion tone, stage, aspect ratio</td>
+                <td>5 non-personal enum tokens only: story archetype, art style, companion tone, stage (excluding HealthKit-settled days), aspect ratio</td>
                 <td><strong>Zero personal text, names, or check-in records</strong></td>
               </tr>
             </tbody>
           </table>
         </div>
         <ul>
+          <li><strong>In-App AI Content Safety Reports &amp; 180-Day Retention (Guideline 1.2):</strong> Every AI output card includes a 1-tap Report &amp; Hide control. When a signed-in user submits a report, ActOne sends your account User ID (<code>user_id</code>), receipt ID (<code>receipt_id</code>), feature surface (<code>surface</code>), selected reason (<code>reason</code>), optional free-text note (up to 500 characters), app version, and locale to our server safety queue (<code>public.ai_content_reports</code>) solely for content-safety review. Server reports are automatically pruned after <strong>180 days</strong> and cascade-deleted immediately upon permanent account deletion. When signed out or offline, only a non-note receipt stub is saved locally on-device (not transmitted to the server) and cleared upon account wipe.</li>
+          <li><strong>Privacy-Preserving Attribution (SKAdNetwork):</strong> ActOne uses zero IDFA and zero cross-app tracking; only on onboarding completion, your 3rd manually logged non-HealthKit action day, and Pro purchase conversion milestones does it report an anonymous coarse Apple <code>SKAdNetwork</code> conversion value (HealthKit-settled check-ins are strictly excluded).</li>
           <li><strong>Short Encrypted Replay Expiry:</strong> To prevent duplicate credit charges on network retries, encrypted text replay buffers expire automatically after <strong>24 hours</strong>, and encrypted image buffers (&gt;128 KiB) expire after <strong>15 minutes</strong> (capped at the 2 newest per account).</li>
           <li><strong>1-Tap Withdrawal:</strong> Inspect, change, or withdraw AI consent anytime under <code>Studio &rarr; AI &amp; Privacy</code>. Withdrawal immediately halts all remote AI calls.</li>
         </ul>
@@ -717,7 +723,7 @@
         <h1>ActOne · プライバシーポリシー</h1>
         <p class="hero-sub">本ポリシーは、iPhone、iPad、Apple Watch、ウィジェットおよび <code>https://allennkp.github.io/actone-legal/</code> で提供される『ActOne: マンガ習慣シアター』（個人情報取扱事業者：Duan Jialin）に適用されます。本アプリはローカルファースト設計であり、広告SDKゼロ、他社横断トラッキングゼロ、データ最小化を徹底しています。</p>
         <div class="summary-grid">
-          <div class="summary-box"><strong>ゲストモード完全対応</strong>アカウント登録なしで目標作成、+10/+5/0記録、5言語オフラインボイス、ウィジェット、Watch単体利用が可能です。</div>
+          <div class="summary-box"><strong>ゲストモード完全対応</strong>アカウント登録なしで目標作成、+10/+5/0記録、5言語オフラインボイス、ウィジェット、iPhone連携Apple Watchオフライン記録が可能です。</div>
           <div class="summary-box"><strong>HealthKit ゼロ送信</strong>ワークアウト、睡眠、マインドフルネスデータは端末メモリ内のみで処理され、外部サーバーやAIへ一切送信されません。</div>
           <div class="summary-box"><strong>AI 事前同意制</strong>送信項目を確認し明示的に同意するまで外部AI通信は発生しません。「スタジオ → AIとプライバシー」からいつでも撤回可能です。</div>
           <div class="summary-box"><strong>アプリ内アカウント完全削除</strong>Apple（TN3194トークン失効）およびGoogleアカウントとも3タップでクラウドと端末データを完全消去できます。</div>
@@ -731,7 +737,7 @@
         <div class="sec-head"><span class="skew-tag crimson"><span>02 · HEALTHKIT 5.1.3</span></span><h2>Apple HealthKit ゼロ送信保証（Guideline 5.1.3）</h2></div>
         <div class="callout">Apple App Store審査ガイドライン 5.1.3 厳守：HealthKitデータは日次目標の照合と過去30日間のリズム比較のために端末メモリ内でのみ読み取られ、当社サーバー、AI事業者（Google Gemini / OpenAI）、広告事業者または第三者へ送信・販売されることは一切ありません。</div>
         <ul>
-          <li><strong>任意の読み取り範囲：</strong>ユーザーがiOSの「ヘルスケア」権限を許可した場合のみ、運動距離、ワークアウト時間、マインドフルネス時間、睡眠分析を端末内で読み取ります（累積照合距離はバックアップ対象外の端末専用ファイル <code>isExcludedFromBackup = true</code> に隔離保存されます）。権限を拒否・解除しても手動チェックインやドラマ再生には一切影響しません。</li>
+          <li><strong>任意の読み取り範囲と厳格な除外：</strong>ユーザーがiOSの「ヘルスケア」権限を許可した場合のみ、運動距離、ワークアウト時間、マインドフルネス時間、睡眠分析を端末内で読み取ります（累積照合距離はバックアップ対象外の端末専用ファイル <code>isExcludedFromBackup = true</code> に隔離保存）。HealthKitの自動照合で記録されたチェックイン日は、すべての外部AI送信（台詞推敲およびPro背景のステージ算出を含む）、診断コピー、およびApple <code>SKAdNetwork</code> 匿名コンバージョン計測から厳格に除外されます。権限を拒否・解除しても手動チェックインやドラマ再生には一切影響しません。</li>
         </ul>
       </section>
       <section class="panel">
@@ -743,11 +749,28 @@
       </section>
       <section class="panel">
         <div class="sec-head"><span class="skew-tag crimson"><span>04 · AI CONSENT 5.1.2(i)</span></span><h2>任意のクラウドAI機能と明示的な事前同意（Guideline 5.1.2(i)）</h2></div>
-        <p>5幕ドラマと日常ボイスはすべて内蔵オフライン資産で動作します。任意のクラウドAI（つまずき分解 <code>obstacle</code> 1枠、エピソード推敲 <code>episode</code> 1枠、Proステージ背景 <code>poster_art</code> 10枠）は、送信フィールドを確認し事前同意した場合のみ <strong>Google Gemini</strong>（香港以外のテキストは <strong>OpenAI</strong> 併用可；中国本土のAI事業者である <strong>DeepSeek</strong> は初期設定で完全に無効化）へ最小限のデータを送信します（日記本文は <code>episode</code> / <code>poster_art</code> から除外され、基盤モデルの学習には使用されません）。暗号化テキスト再送バッファは <strong>24時間</strong>、画像バッファは <strong>15分</strong> で自動失効し、<code>スタジオ → AIとプライバシー</code> からいつでもワンタップで同意を撤回できます。</p>
+        <p>5幕ドラマと日常ボイスはすべて内蔵オフライン資産で動作します。任意のクラウドAIは事前同意を取得した場合のみ、セキュアゲートウェイ経由で主に <strong>Google Gemini</strong>（端末の地域設定により香港以外で有効化時は <strong>OpenAI</strong> も候補；中国本土プロバイダ <strong>DeepSeek</strong> は初期設定で完全に無効化）へ送信され、基盤モデルの学習には使用されません。同意は範囲ごとに独立しており、非個人の <code>poster_art</code> や統計型の <code>episode</code> への同意で個人テキストを含む <code>obstacle</code> が自動許可されることはありません。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>任意AIモード</th><th>消費枠</th><th>厳格に限定された送信フィールド</th><th>除外されるデータ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>つまずき分解（<code>obstacle</code>）</td><td>1枠</td><td>目標タイトル、最低限の行動、入力したつまずき本文、言語、相棒トーン、端末地域コード</td><td>日記履歴、HealthKitデータ、メールアドレス</td></tr>
+              <tr><td>エピソード推敲（<code>episode</code>）</td><td>1枠</td><td>言語、基準日、成長ポイント、行動/標準/最低/成果数、直近最大8件の非HealthKit日付・状態・仮名化レコードUUID、公開カタログの <code>worldArchetype</code>（カスタムは <code>nil</code>）</td><td><strong>目標タイトル本文、日記メモ、成果本文</strong></td></tr>
+              <tr><td>Proステージ背景（<code>poster_art</code>）</td><td>10枠</td><td>非個人トークン5項目のみ：世界観、画風、相棒トーン、ステージ（HealthKit記録除外）、縦横比</td><td><strong>個人テキスト、氏名、チェックイン記録ゼロ</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>AI安全報告と180日間保持（Guideline 1.2）：</strong>すべてのAI生成結果からワンタップで報告・非表示にできます。サインイン中に送信された報告は安全確認専用に <code>public.ai_content_reports</code> へ保存され（アカウントID・受付番号・機能種別・理由・任意メモ最大500文字・アプリ版・言語）、<strong>180日</strong>後に自動削除されるほかアカウント完全削除時にも即座に連鎖削除されます（未ログイン・オフライン時はメモを含まない控え番号のみ端末に保存し、削除時に消去します）。</li>
+          <li><strong>暗号化リトライ有効期限と同意撤回：</strong>テキスト再送キャッシュは <strong>24時間</strong>、画像キャッシュは <strong>15分</strong> で自動失効します。<code>スタジオ → AIとプライバシー</code> からいつでもワンタップで撤回でき、初期導入・HealthKit除外の3日手動記録・Pro購入節目に限る匿名粗粒度コンバージョン計測（<code>SKAdNetwork</code>、IDFA不使用）を除きクロスアプリ追跡は行いません。</li>
+        </ul>
       </section>
       <section class="panel">
         <div class="sec-head"><span class="skew-tag crimson"><span>05 · ACCOUNT DELETION 5.1.1(v)</span></span><h2>アプリ内でのアカウント完全削除（Guideline 5.1.1(v)）</h2></div>
-        <p><strong>操作経路：</strong><code>タブ3「スタジオ」 → アカウントとクラウド同期 → アカウントと全データを永久削除</code>。Appleアカウントはトークン失効（TN3194）、Googleアカウントは認証済み削除（および <code>myaccount.google.com/permissions</code> での連携解除案内）に対応し、Supabaseデータの一括消去、RevenueCat購読者削除リクエスト、端末データ・キーチェーン消去を実行します。</p>
+        <p><strong>操作経路：</strong><code>タブ3「スタジオ」 → アカウントとクラウド同期 → アカウントと全データを永久削除</code>。Appleアカウントはトークン失効（TN3194）、Googleアカウントは認証済み削除（および <code>myaccount.google.com/permissions</code> での連携解除案内）に対応し、Supabaseデータ（AI安全報告を含む）の一括消去、RevenueCat購読者削除リクエスト、端末データ・キーチェーン・ローカル報告控えの消去を実行します。</p>
+        <p><strong>購読および外部バックアップに関する注意：</strong>アプリ内アカウントを削除しても Apple Account の自動更新サブスクリプションは自動解約されないため、削除前に画面内の「Apple サブスクリプションを管理」からご解約ください。また、手動で書き出したファイルやオフライン／未接続の外部フォルダ（ファイル／iCloud Drive／NAS）のコピーはお客様の管理下に残るため、必要に応じて手動で削除してください。</p>
       </section>
       <section class="panel">
         <div class="sec-head"><span class="skew-tag"><span>06 · GLOBAL RIGHTS</span></span><h2>日本の個人情報保護法（APPI）・PDPO・GDPR・CCPA・PDPA に基づく権利</h2></div>
@@ -761,7 +784,7 @@
         <h1>ActOne · 개인정보 처리방침</h1>
         <p class="hero-sub">본 방침은 iPhone, iPad, Apple Watch, 위젯 및 <code>https://allennkp.github.io/actone-legal/</code>에서 제공되는 ‘ActOne: 웹툰 습관 시어터’(개인정보처리자: Duan Jialin)에 적용됩니다. ActOne은 로컬 우선 아키텍처로 설계되어 제3자 광고 SDK 제로, 앱 간 추적 제로, 최소 수집 원칙을 준수합니다.</p>
         <div class="summary-grid">
-          <div class="summary-box"><strong>100% 게스트 로컬 사용</strong>회원가입 없이 목표 생성, +10/+5/0 체크인, 5개 국어 내장 보이스, 위젯 및 Watch 단독 사용이 가능합니다.</div>
+          <div class="summary-box"><strong>100% 게스트 로컬 사용</strong>회원가입 없이 목표 생성, +10/+5/0 체크인, 5개 국어 내장 보이스, 위젯 및 iPhone 연동 Apple Watch 오프라인 기록이 가능합니다.</div>
           <div class="summary-box"><strong>HealthKit 제로 업로드</strong>운동, 수면, 마음챙김 데이터는 오직 기기 메모리 안에서만 처리되며 외부 서버나 AI로 절대 전송되지 않습니다.</div>
           <div class="summary-box"><strong>AI 사전 명시적 동의</strong>전송 필드를 직접 확인하고 동의하기 전에는 원격 AI 호출이 발생하지 않으며 ‘스튜디오 → AI 및 개인정보’에서 원탭 철회 가능합니다.</div>
           <div class="summary-box"><strong>앱 내 계정 영구 삭제</strong>Apple(TN3194 토큰 해지) 및 Google 계정 모두 3탭으로 클라우드와 기기 데이터를 완전히 삭제할 수 있습니다.</div>
@@ -775,7 +798,7 @@
         <div class="sec-head"><span class="skew-tag crimson"><span>02 · HEALTHKIT 5.1.3</span></span><h2>Apple HealthKit 제로 업로드 보장 (Guideline 5.1.3)</h2></div>
         <div class="callout">Apple App Store 심사 가이드라인 5.1.3 준수: HealthKit 데이터는 일일 목표 검증 및 최근 30일 리듬 비교를 위해 오직 기기 메모리 내에서만 읽히며, 당사 서버, AI 제공사(Google Gemini / OpenAI), 광고주 또는 제3자에게 절대 업로드되거나 판매되지 않습니다.</div>
         <ul>
-          <li><strong>선택형 읽기 범위:</strong> 사용자가 iOS 건강 권한을 직접 허용한 경우에만 운동 거리, 운동 시간, 마음챙김 시간, 수면 분석을 로컬에서 읽습니다(누적 검증 거리는 백업 제외 로컬 전용 파일 <code>isExcludedFromBackup = true</code>에 격리 저장). 권한을 거부해도 수동 체크인과 드라마 감상에는 아무런 제약이 없습니다.</li>
+          <li><strong>선택형 읽기 범위 및 엄격한 제외:</strong> 사용자가 iOS 건강 권한을 직접 허용한 경우에만 운동 거리, 운동 시간, 마음챙김 시간, 수면 분석을 로컬에서 읽습니다(누적 검증 거리는 백업 제외 로컬 전용 파일 <code>isExcludedFromBackup = true</code>에 격리 저장). HealthKit 자동 검증으로 기록된 체크인 날짜는 모든 외부 AI 요청(에피소드 다듬기 및 Pro 포스터 단계 산출 포함), 익명 진단 복사, Apple <code>SKAdNetwork</code> 익명 전환 측정에서 엄격히 제외됩니다. 권한을 거부해도 수동 체크인과 드라마 감상에는 아무런 제약이 없습니다.</li>
         </ul>
       </section>
       <section class="panel">
@@ -787,11 +810,28 @@
       </section>
       <section class="panel">
         <div class="sec-head"><span class="skew-tag crimson"><span>04 · AI CONSENT 5.1.2(i)</span></span><h2>선택형 클라우드 AI 및 사전 명시적 동의 (Guideline 5.1.2(i))</h2></div>
-        <p>핵심 5막 드라마와 보이스는 내장 오프라인 자산으로 작동합니다. 선택형 클라우드 AI(막힘 코칭 <code>obstacle</code> 1크레딧, 에피소드 다듬기 <code>episode</code> 1크레딧, Pro 무대 배경 <code>poster_art</code> 10크레딧)는 사전 동의 후에만 <strong>Google Gemini</strong>(홍콩 외 텍스트는 <strong>OpenAI</strong> 병행 가능하며, 중국 본토 AI 제공사인 <strong>DeepSeek</strong>는 기본값으로 완전히 비활성화됨)로 최소 필드만 전송하며(일기 원문은 <code>episode</code> / <code>poster_art</code>에서 제외, AI 모델 학습에 미사용), 암호화 텍스트 재시도 캐시는 <strong>24시간</strong>, 이미지 캐시는 <strong>15분</strong> 후 자동 만료되며 <code>스튜디오 → AI 및 개인정보</code>에서 언제든 원탭으로 철회할 수 있습니다.</p>
+        <p>핵심 5막 드라마와 보이스는 내장 오프라인 자산으로 작동합니다. 선택형 클라우드 AI는 사전 동의 후에만 보안 게이트웨이를 통해 주로 <strong>Google Gemini</strong>(기기 지역 설정에 따라 홍콩 외 지역에서 활성화 시 <strong>OpenAI</strong> 병행 가능; 중국 본토 <strong>DeepSeek</strong>는 기본 비활성화)로 전송되며 AI 모델 학습에 사용되지 않습니다. 동의는 범위별로 분리되어 비개인 <code>poster_art</code>나 통계형 <code>episode</code> 동의로 개인 텍스트가 포함된 <code>obstacle</code>이 자동 승인되지 않습니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>선택형 AI 모드</th><th>소모</th><th>엄격히 제한된 전송 필드</th><th>제외되는 데이터</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>막힘 코칭 (<code>obstacle</code>)</td><td>1크레딧</td><td>목표 제목, 최소 행동, 입력한 막힘 원문, 언어, 동행자 톤, 기기 지역 코드</td><td>일기 이력, HealthKit 데이터, 이메일</td></tr>
+              <tr><td>에피소드 다듬기 (<code>episode</code>)</td><td>1크레딧</td><td>언어, 기준일, 성장 포인트, 행동/표준/최소/성과 수, 최근 최대 8건의 비-HealthKit 날짜·상태·가명 기록 UUID, 공개 카탈로그 <code>worldArchetype</code>(직접 작성 목표는 <code>nil</code>)</td><td><strong>목표 제목 텍스트, 일기 메모, 작업물 원문</strong></td></tr>
+              <tr><td>Pro 무대 배경 (<code>poster_art</code>)</td><td>10크레딧</td><td>비개인 토큰 5가지만: 세계관, 화풍, 동행자 톤, 단계(HealthKit 기록 제외), 비율</td><td><strong>개인 텍스트, 이름, 체크인 기록 제로</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>앱 내 AI 안전 신고 및 180일 보관 (Guideline 1.2):</strong> 모든 AI 결과 옆에서 원탭으로 신고 및 숨기기가 가능합니다. 로그인 상태에서 제출된 신고는 안전 검토 목적으로만 <code>public.ai_content_reports</code>에 저장되며(계정 ID·접수 번호·기능 위치·사유·선택 메모 최대 500자·앱 버전·언어), <strong>180일</strong> 후 자동 삭제되고 계정 영구 삭제 시 즉시 연쇄 삭제됩니다(미로그인·오프라인 시 메모가 없는 접수 번호만 기기에 보관되며 계정 삭제 시 함께 지워집니다).</li>
+          <li><strong>암호화 캐시 만료 및 철회:</strong> 텍스트 재시도 캐시는 <strong>24시간</strong>, 이미지 캐시는 <strong>15분</strong> 후 자동 만료됩니다. <code>스튜디오 → AI 및 개인정보</code>에서 언제든 원탭 철회 가능하며, 초기 온보딩·HealthKit 제외 3일 수동 기록·Pro 구매 전환 마일스톤에 한한 비식별 <code>SKAdNetwork</code> 전환 측정(IDFA 미사용) 외 앱 간 추적은 수행하지 않습니다.</li>
+        </ul>
       </section>
       <section class="panel">
         <div class="sec-head"><span class="skew-tag crimson"><span>05 · ACCOUNT DELETION 5.1.1(v)</span></span><h2>앱 내 계정 및 전체 데이터 영구 삭제 (Guideline 5.1.1(v))</h2></div>
-        <p><strong>정확한 경로:</strong> <code>하단 탭 3 ‘스튜디오’ → 계정 및 동기화 관리 → 계정 및 모든 데이터 영구 삭제</code>. Apple 계정은 토큰 해지(TN3194), Google 계정은 인증된 즉시 삭제(및 <code>myaccount.google.com/permissions</code> 연결 해제 안내)를 수행하며 Supabase 연쇄 삭제, RevenueCat 구독자 삭제 요청, 로컬/키체인 데이터 초기화를 일괄 실행합니다.</p>
+        <p><strong>정확한 경로:</strong> <code>하단 탭 3 ‘스튜디오’ → 계정 및 동기화 관리 → 계정 및 모든 데이터 영구 삭제</code>. Apple 계정은 토큰 해지(TN3194), Google 계정은 인증된 즉시 삭제(및 <code>myaccount.google.com/permissions</code> 연결 해제 안내)를 수행하며 Supabase 연쇄 삭제(AI 안전 신고 포함), RevenueCat 구독자 삭제 요청, 로컬/키체인/로컬 신고 번호 초기화를 일괄 실행합니다.</p>
+        <p><strong>구독 및 외부 백업 안내:</strong> 앱 계정을 삭제해도 Apple 계정의 자동 갱신 구독은 자동으로 해지되지 않으므로 삭제 전 화면 내 ‘Apple 구독 관리’에서 먼저 해지해 주세요. 또한 직접 내보낸 파일이나 오프라인·연결 해제된 외부 폴더(파일/iCloud Drive/NAS)의 사본은 사용자 관리 영역에 남으므로 필요 시 직접 삭제해 주세요.</p>
       </section>
       <section class="panel">
         <div class="sec-head"><span class="skew-tag"><span>06 · GLOBAL RIGHTS</span></span><h2>한국 개인정보 보호법(PIPA)·PDPO·GDPR·CCPA·PDPA 권리 안내</h2></div>
